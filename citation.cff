@@ -1,29 +1,15 @@
 message: Please cite this software using these metadata.
-title:
+title: CryptoGrid
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
+  - family-names: Gonçalves Shintaku
+    given-names: Giovanni
+  - family-names: Manzini
+    given-names: Camilla
+  
 keywords:
-  - 
-  - 
+  - Crypto 
+  - Crypto currency
+  - Dashboard 
 repository-code: 
 version: 1.0.0
-date-released: 2023-10-31
+date-released: 2025-12-07

@@ -1,52 +1,92 @@
-# Criptogrid
+# CryptoGrid
 
-`ANÁLISE E DESENVOLVIMENTO DE SISTEMAS`
+`SYSTEMS ANALYSIS AND DEVELOPMENT`
 
-`APLICAÇÕES DISTRIBUÍDAS`
+`DISTRIBUTED APPLICATIONS`
 
-O projeto é centrado em trazer um dashboard que exiba informações simplificadas e diretas do mercado de Criptomoedas, assim descomplicando o acesso das pessoas à esse nicho.  
+Full-stack distributed web and mobile cryptocurrency dashboard powered by the CoinGecko API.
 
-## Integrantes
+## Overview
+CriptoGrid is a distributed web and mobile application that allows users to monitor and filter cryptocurrencies based on real-time data such as price, market capitalization, trading volume, and price variation.
 
-* André Samuel T Fernandes
-* Bruno Nogueira Martins Cardoso
-* Camilla Zatz Manzini
-* Giovanni Gonçalves Shintaku
-* Guilherme Patrick Santos Alves
-* Junio Flausino Rocha
+The system includes authentication, user-specific saved assets, and a cloud-based database architecture.
 
-## Orientador
+## Architecture 
 
-Leonardo Vilela Cardoso
+Distributed architecture composed of:
+- Web Frontend (React + Vite)
+- Mobile Application (React Native + Expo)
+- RESTful Backend API (.NET / Node.js)
+- Cloud-hosted NoSQL Database (MongoDB Atlas)
 
-## Instruções de utilização
+The backend follows the MVC pattern and communicates with the CoinGecko API to retrieve real-time cryptocurrency data.
 
-<a href="https://coin-grid-smoky.vercel.app/"> Deploy Frontend </a>
-<a href="http://camillamanzini-001-site1.ktempurl.com/swagger/index.html"> Deploy Backend </a>
+## Technologies
 
-# Documentação
+### Frontend
+- React
+- React Native
+- Expo
+
+### Backend
+- .NET
+- Node.js
+- REST API
+
+### Database
+- MongoDB Atlas (Cloud NoSQL Database)
+
+### Other
+- CoinGecko API
+
+## Key Features
+- Real-time cryptocurrency data integration
+- Advanced filtering (price, variation, market cap, volume)
+- User authentication (Sign up / Login)
+- Save favorite cryptocurrencies
+- Responsive web interface
+- Cross-platform mobile application
+
+## My Contributions
+- Designed and implemented REST API structure
+- Designed and implemented backend services
+- Integrated external API (CoinGecko)
+- Implemented authentication system
+- Designed MongoDB data models
+- Structured frontend components using modular architecture
+- Developed both web and mobile interfaces
+
+## Instalation
+
+### Web application
+On the root of the project run the command
+` npm run dev `
+
+### Mobile app
+On the directory root/src/app run the command
+`npx sxpo start`
+Scan the given QR Code qith the Expo Go app. 
+
+## What I Learned 
+- Designing distributed applications
+- REST API development
+- Cloud database integration (MongoDB Atlas)
+- Authentication and user session management
+- Managing state across web and mobile platforms
+
+
+# Documentation
 
 <ol>
-<li><a href="docs/01-Documentação de Contexto.md"> Documentação de Contexto</a></li>
-<li><a href="docs/02-Especificação do Projeto.md"> Especificação do Projeto</a></li>
-<li><a href="docs/03-Metodologia.md"> Metodologia</a></li>
-<li><a href="docs/04-Projeto de Interface.md"> Projeto de Interface</a></li>
-<li><a href="docs/05-Arquitetura da Solução.md"> Arquitetura da Solução</a></li>
-<li><a href="docs/06-Template Padrão da Aplicação.md"> Template Padrão da Aplicação</a></li>
-<li><a href="docs/07-Programação de Funcionalidades.md"> Programação de Funcionalidades</a></li>
-<li><a href="docs/08-Registro de Testes Unitários.md"> Registro de Testes Unitários</a></li>
-<li><a href="docs/09-Registro de Testes de Integração.md"> Registro de Testes de Integração</a></li>
-<li><a href="docs/10-Registro de Testes de Sistema.md"> Registro de Testes de Sistema</a></li>
-<li><a href="docs/11-Registro de Contribuição.md"> Registro de Contribuição</a></li>
-<li><a href="docs/12-Apresentação do Projeto.md"> Apresentação do Projeto</a></li>
-<li><a href="docs/13-Considerações Finais.md"> Considerações Finais</a></li>
+<li><a href="docs/01-Documentação de Contexto.md"> Context Documentation</a></li>
+<li><a href="docs/02-Especificação do Projeto.md"> Project Especification</a></li>
+<li><a href="docs/03-Projeto de Interface.md"> Interface's Project</a></li>
+<li><a href="docs/04-Arquitetura da Solução.md"> Architecture of Solution</a></li>
+<li><a href="docs/05-Template Padrão da Aplicação.md"> Standard Application's Template</a></li>
+<li><a href="docs/06-Registro de Testes Unitários.md"> Unit Tests Logs</a></li>
+<li><a href="docs/07-Registro de Testes de Integração.md"> Integration Tests Logs </a></li>
+<li><a href="docs/08-Registro de Contribuição.md"> Contributions Register</a></li>
+<li><a href="docs/09-Apresentação do Projeto.md"> Project's Presentation</a></li>
+<li><a href="docs/10-Considerações Finais.md"> Final Considerations</a></li>
 </ol>
-
-# Código
-
-<li><a href="src/README.md"> Código Fonte</a></li>
-
-# Apresentação
-
-<li><a href="presentation/README.md"> Apresentação da solução</a></li>
 

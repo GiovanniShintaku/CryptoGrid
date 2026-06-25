@@ -19,9 +19,11 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<List<CoinData>>> GetAll()
+        public async Task<ActionResult<List<CoinData>>> GetAll(
+        int page = 1,
+        int pageSize = 50)
         {
-            var coins = await _publicDataService.GetAllAsync();
+            var coins = await _publicDataService.GetPagedAsync(page, pageSize);
 
             if (coins == null || coins.Count == 0)
                 return NotFound(new { Message = "Nenhum dado encontrado." });
@@ -29,29 +31,16 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1.Controllers
             return Ok(coins);
         }
 
-        [HttpGet("{coinId}/history")]
-        public async Task<IActionResult> GetHistoricalData(string coinId, [FromQuery] string timeframe)
+        [HttpGet("{id}")]
+        public async Task<ActionResult<CoinData>> GetById(string id)
         {
-            if (string.IsNullOrWhiteSpace(timeframe))
-                return BadRequest("O parâmetro 'timeframe' é obrigatório para buscar dados históricos.");
+            var coin = await _publicDataService.GetByIdAsync(id);
 
-            try
-            {
-                var data = await _publicDataService.GetHistoryByTimeframeAsync(coinId, timeframe);
+            if (coin == null)
+                return NotFound(new { Message = "Moeda não encontrada." });
 
-                if (data == null || data.Count == 0)
-                    return NotFound(new { Message = $"Nenhum dado histórico encontrado para '{coinId}' no período '{timeframe}'." });
-
-                return Ok(data);
-            }
-            catch (ArgumentException ex)
-            {
-                return BadRequest(new { Message = ex.Message });
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, new { Message = "Erro interno ao processar a requisição.", Erro = ex.Message });
-            }
+            return Ok(coin);
         }
+
     }
 }

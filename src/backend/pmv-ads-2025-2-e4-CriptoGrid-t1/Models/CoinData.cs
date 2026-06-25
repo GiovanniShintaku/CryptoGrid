@@ -5,11 +5,8 @@ using System.Text.Json.Serialization;
 public class CoinData
 {
     [BsonId]
-    [BsonRepresentation(BsonType.ObjectId)]
-    public string? MongoId { get; set; }
-
+    [BsonRepresentation(BsonType.String)]
     [JsonPropertyName("id")]
-    [BsonElement("coin_id")]
     public string CoinGeckoId { get; set; } = string.Empty;
 
     [JsonPropertyName("symbol")]
@@ -53,33 +50,5 @@ public class CoinData
     [BsonDateTimeOptions(Kind = DateTimeKind.Utc)]
     public DateTime LastUpdated { get; set; }
 
-    [BsonElement("ingestion_date")]
-    [BsonDateTimeOptions(Kind = DateTimeKind.Utc)]
-    public DateTime IngestionDate { get; set; } = DateTime.UtcNow;
-
-    [BsonElement("ohlc")]
-    public List<OhlcData>? Ohlc { get; set; }
 }
 
-public class OhlcData
-{
-    [BsonElement("timestamp")]
-    [BsonDateTimeOptions(Kind = DateTimeKind.Utc)]
-    public DateTime Timestamp { get; set; }
-
-    [BsonElement("open")]
-    [BsonRepresentation(BsonType.Decimal128)]
-    public decimal? Open { get; set; }
-
-    [BsonElement("high")]
-    [BsonRepresentation(BsonType.Decimal128)]
-    public decimal? High { get; set; }
-
-    [BsonElement("low")]
-    [BsonRepresentation(BsonType.Decimal128)]
-    public decimal? Low { get; set; }
-
-    [BsonElement("close")]
-    [BsonRepresentation(BsonType.Decimal128)]
-    public decimal? Close { get; set; }
-}

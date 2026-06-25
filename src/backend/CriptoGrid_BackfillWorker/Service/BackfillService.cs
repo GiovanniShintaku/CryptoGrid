@@ -1,7 +1,7 @@
 ﻿using MongoDB.Driver;
 using MongoDB.Bson;
 using Microsoft.Extensions.Logging;
-using DataIngest_CoinGecko.Models;
+using pmv_ads_2025_2_e4_CriptoGrid_t1.Models;
 using System.Text.Json;
 using System.Net.Http;
 using System.Threading;
@@ -28,91 +28,44 @@ namespace CriptoGrid_BackfillWorker.Services
 
         public async Task RunAsync(CancellationToken ct)
         {
-            var today = DateTime.UtcNow.Date;
-            var startDate = today.AddDays(-90);
-            var existingDays = await GetExistingDaysAsync(startDate, today);
-
-            var allDays = Enumerable.Range(0, 91)
-                .Select(i => today.AddDays(-i).Date)
-                .ToList();
-
-            var missingDays = allDays
-                .Where(d => !existingDays.Contains(d))
-                .ToList();
-
-            _logger.LogInformation("Dias faltantes encontrados: {count}", missingDays.Count);
-
-            if (missingDays.Count == 0)
-            {
-                _logger.LogInformation("Nenhum dia faltando. Encerrando.");
-                return;
-            }
-
-            foreach (var date in missingDays)
-            {
-                _logger.LogInformation("Iniciando ingestão para {date:yyyy-MM-dd}", date);
-                await IngestDayAsync(date, ct);
-                await Task.Delay(2500, ct);
-            }
-        }
-
-        private async Task<List<DateTime>> GetExistingDaysAsync(DateTime start, DateTime end)
-        {
-            var pipeline = new[]
-            {
-                new BsonDocument("$match", new BsonDocument
-                {
-                    { "ingestion_date", new BsonDocument
-                        {
-                            { "$gte", start },
-                            { "$lte", end }
-                        }
-                    }
-                }),
-                new BsonDocument("$group", new BsonDocument
-                {
-                    { "_id", new BsonDocument("$dateToString",
-                        new BsonDocument { { "format", "%Y-%m-%d" }, { "date", "$ingestion_date" } })
-                    }
-                })
-            };
-
-            var results = await _coinData.AggregateAsync<BsonDocument>(pipeline);
-            var list = await results.ToListAsync();
-            return list.Select(d => DateTime.Parse(d["_id"].AsString)).ToList();
-        }
-
-        private async Task IngestDayAsync(DateTime date, CancellationToken ct)
-        {
             try
             {
+
+                Console.WriteLine("BackfillWorker iniciado!");
                 var client = _httpFactory.CreateClient("CoinGecko");
                 var response = await client.GetAsync(ApiUrl, ct);
                 response.EnsureSuccessStatusCode();
 
                 var json = await response.Content.ReadAsStringAsync(ct);
-                var coins = JsonSerializer.Deserialize<List<CoinData>>(json,
-                    new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 
+                var coins = JsonSerializer.Deserialize<List<CoinData>>(
+                    json,
+                    new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
+                );
+
+                _logger.LogInformation("Iniciando atualização de {count} moedas...", coins.Count);
                 if (coins == null || coins.Count == 0)
                 {
-                    _logger.LogWarning("Nenhum dado retornado para {date}", date);
+                    _logger.LogWarning("Nenhum dado retornado da API.");
                     return;
                 }
 
-                foreach (var c in coins)
-                    c.IngestionDate = date;
-
-                await _coinData.InsertManyAsync(coins, cancellationToken: ct);
-                _logger.LogInformation("Inseridos {count} registros para {date}", coins.Count, date);
-            }
-            catch (HttpRequestException ex)
-            {
-                _logger.LogError(ex, "Erro HTTP ({message}) ao processar {date}", ex.Message, date);
+                foreach (var coin in coins)
+                {
+                    Console.WriteLine($"CoinGeckoId: {coin.CoinGeckoId}");
+                    await _coinData.ReplaceOneAsync(
+                      c => c.CoinGeckoId == coin.CoinGeckoId,
+                      coin,
+                      new ReplaceOptions { IsUpsert = true },
+                      ct
+);
+                }
+               
+                _logger.LogInformation("Atualização concluída. {count} moedas processadas.", coins.Count);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Erro ao processar {date}", date);
+                _logger.LogError(ex, "Erro ao executar atualização.");
             }
         }
     }

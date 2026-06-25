@@ -91,7 +91,7 @@ export default function HomeCoinTable({ filters }: Props) {
    const startIndex = (currentPage - 1) * itemsPerPage;
    const currentCoins = visibleCoins.slice(startIndex, startIndex + itemsPerPage);
 
-    // 🔹 Handler para troca de página
+    // Handler para troca de página
    const handlePageChange = (page: number) => {
        setCurrentPage(page);
        window.scrollTo({ top: 0, behavior: "smooth" }); // rola para o topo ao mudar página

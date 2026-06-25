@@ -43,9 +43,14 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1
                 return client.GetDatabase(dbName);
             });
 
+            builder.Services.AddHttpClient();
+            builder.Services.AddMemoryCache();
+
             // Services
             builder.Services.AddSingleton<LoginService>();
             builder.Services.AddScoped<PublicDataService>();
+            builder.Services.AddScoped<HistoryService>();
+            builder.Services.AddScoped<MarketService>();
 
             // Controllers
             builder.Services.AddControllers();
@@ -54,14 +59,7 @@ namespace pmv_ads_2025_2_e4_CriptoGrid_t1
 
             var app = builder.Build();
 
-            // Garante criação de índices iniciais
-            using (var scope = app.Services.CreateScope())
-            {
-                var publicDataService = scope.ServiceProvider.GetRequiredService<PublicDataService>();
-                publicDataService.EnsureIndexesExistAsync().Wait();
-            }
-
-            // Swagger habilitado SEMPRE (Dev + Produção)
+            // Swagger habilitado 
             app.UseSwagger();
             app.UseSwaggerUI();
 

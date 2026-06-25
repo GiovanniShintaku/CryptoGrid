@@ -12,6 +12,11 @@
     width: 100%;
 }
 
+.coinImage {
+    width: 7.5rem;
+    height: 7.5rem;
+}
+
 .coinInfo {
     display: flex;
     align-items: center;
@@ -23,6 +28,10 @@
     height: 4rem;
 }
 
+.wrap {
+    flex-wrap: wrap;
+}
+
 .coinText {
     display: flex;
     flex-direction: column;
@@ -30,33 +39,79 @@
 
 .coinName {
     font-size: 1.4rem;
-    margin-bottom: 0.5rem;
-    margin-left: 0;
+    margin: 0;
+   
 }
 
 .price {
     font-size: 2.8rem;
     font-weight: bold;
-    margin: 0 0 0 0;
+    margin: 20px 0;
 }
 
-.filtroGrafico {
-    display: flex;
-    align-items: center;
-    
-}
-
-.conteudoGrafico {
-    margin-top: 2rem;
+.chartContent {
     width: 100%;
-    min-height: 300px;
+    max-width: 1300px;
+}
+
+.priceChart {
+    width: 100%;
+    max-width: 1300px;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    margin: 0 0 24rem 0;
+    margin-top: 1rem;
+    margin-left: 25rem;
+}
+
+.chartBtnRow {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.chartBtn {
+    font-family: var(--font-hx);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    width: 120px;
+    transition: 0.3s;
+    cursor: pointer;
+    margin: 0 5px;
 }
 
 .placeholder {
     color: #999;
     font-style: italic;
+}
+
+.coinStats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 900px;
+    margin-left: 32rem;
+}
+
+.stat {
+    background: rgba(15,15,20,0.8);
+    padding: 12px 16px;
+    border-radius: 8px;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.2s;
+}
+
+    .stat:hover {
+        transform: translateY(-2px);
+        border-color: rgba(255,255,255,0.1);
+    }
+
+.stat span {
+   color: gray;
+   font-size: 14px;
 }

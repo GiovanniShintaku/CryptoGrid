@@ -13,11 +13,13 @@ builder.Configuration
     .AddUserSecrets<Worker>(optional: true)
     .AddEnvironmentVariables();
 
-// HttpClient com header obrigatório mesmo para plano gratuito
+// HttpClient 
 builder.Services.AddHttpClient("CoinGecko", (sp, client) =>
 {
     var config = sp.GetRequiredService<IConfiguration>();
     var apiKey = config.GetValue<string>("CoinGecko:ApiKey");
+
+    client.DefaultRequestHeaders.Add("User-Agent", "CriptoGrid");
 
     if (!string.IsNullOrEmpty(apiKey))
         client.DefaultRequestHeaders.Add("x-cg-demo-api-key", apiKey);
@@ -42,15 +44,6 @@ builder.Services.AddSingleton(sp =>
     var dbName = config.GetValue<string>("CriptoGridDatabase:DataBaseName") ?? "CriptoGrid";
 
     return client.GetDatabase(dbName);
-});
-
-builder.Services.AddSingleton(sp =>
-{
-    var db = sp.GetRequiredService<IMongoDatabase>();
-    var config = sp.GetRequiredService<IConfiguration>();
-    var collectionName = config.GetValue<string>("CriptoGridDatabase:CoinDataCollectionName") ?? "CoinData";
-
-    return db.GetCollection<CoinData>(collectionName);
 });
 
 // Serviços do backfill

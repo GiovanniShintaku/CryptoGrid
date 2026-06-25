@@ -1,5 +1,7 @@
+import PriceChart from "@components/PriceChart";
+import { useEffect, useState } from "react";
+import type { PricePoint } from "@/api/api"; 
 import type { CoinData } from "@/types/coin";
-import FiltroData_Grafico from "@components/FiltroData_Grafico";
 import "@/styles/CoinScreen.css";
 import "@/styles/global.css";
 
@@ -9,48 +11,62 @@ interface Props {
 
 export default function CoinScreenPlaceholder({ coin }: Props) {
   return (
-    <section
+   <>
+   <section
       className="coinContainer"
     >
      
-      <div className="coinHeader">
-      <div className="coinInfo">
-        {coin.image && (
-          <img
-            src={coin.image}
-            alt={coin.name}
-            className="wh4rem"
-          />
-        )}
-        <div className="coinText"> 
-        <h3 className="coinName">
-          <strong>{coin.name ?? "Coin"}</strong>{" "}
-          ({coin.symbol?.toUpperCase() ?? "?"})
-        </h3>
+          <div className="coinHeader">
+              <img src={coin.image} className="coinImage" />
 
-        {coin.current_price !== undefined && (
-          <p
-            className={`price ${
-              coin.price_change_percentage_24h >= 0
-                ? "text-accent"
-                : "text-accent-pink"
-            }`}
-          >
-            ${coin.current_price.toLocaleString()}
-          </p>
-        )}
-        </div>
-      </div>
-       {/* Filtro de histórico */}
-       <div className="filtroGrafico">
-           <FiltroData_Grafico coinId={coin.id ?? "bitcoin"} />
-       </div>
+              <div className="coinName">
+                  <h1>{coin.name}</h1>
+                  <span>{coin.symbol?.toUpperCase()}</span>
+              </div>
+          </div>
 
-      
-      </div>
-       <div className="conteudoGrafico"> 
-           <p className="placeholder">Dashboard em construção...</p>
-       </div>
+
+          <div className="price">
+              ${coin.current_price?.toLocaleString()}
+          </div>
+
+
+          <div className="coinStats">
+
+              <div className="stat">
+                  <span>24h Change</span>
+                  <p className={
+                      coin.price_change_percentage_24h >= 0
+                          ? "text-accent"
+                          : "text-accent-pink"
+                  }>
+                      {coin.price_change_percentage_24h?.toFixed(2)}%
+                  </p>
+              </div>
+
+              <div className="stat">
+                  <span>Market Cap</span>
+                  <p>
+                      ${coin.market_cap?.toLocaleString()}
+                  </p>
+              </div>
+
+              <div className="stat">
+                  <span>Volume</span>
+                  <p>
+                      {coin.total_volume
+                          ? `$${coin.total_volume.toLocaleString()}`
+                          : "No data"}
+                  </p>
+              </div>
+
+              <div className="stat">
+                  <span>Rank</span>
+                  <p>#{coin.market_cap_rank}</p>
+              </div>
+
+          </div>
     </section>
+    </>
   );
 }
